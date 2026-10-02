@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "syncdate": {
+      "type": "http",
+      "url": "https://syncdate.app/api/mcp"
+    }
+  }
+}

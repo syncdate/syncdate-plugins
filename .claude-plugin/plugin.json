@@ -1,0 +1,19 @@
+{
+  "name": "syncdate",
+  "displayName": "SYNCDATE",
+  "version": "1.0.0",
+  "description": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars.",
+  "author": {
+    "name": "SYNCDATE",
+    "email": "support@syncdate.app",
+    "url": "https://syncdate.app"
+  },
+  "homepage": "https://syncdate.app/mcp",
+  "repository": "https://github.com/syncdate/syncdate-plugins",
+  "license": "MIT",
+  "keywords": ["calendar", "calendar-sync", "google-calendar", "outlook", "icloud", "caldav", "scheduling", "mcp"],
+  "supportUrl": "https://syncdate.app/support",
+  "privacyPolicyUrl": "https://syncdate.app/privacy",
+  "termsOfServiceUrl": "https://syncdate.app/terms",
+  "documentationUrl": "https://syncdate.app/mcp"
+}

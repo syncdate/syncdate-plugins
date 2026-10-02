@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "syncdate",
+  "version": "1.0.0",
+  "description": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars.",
+  "author": {
+    "name": "SYNCDATE",
+    "email": "support@syncdate.app",
+    "url": "https://syncdate.app"
+  },
+  "homepage": "https://syncdate.app/mcp",
+  "repository": "https://github.com/syncdate/syncdate-plugins",
+  "license": "MIT",
+  "keywords": ["calendar", "calendar-sync", "google-calendar", "outlook", "icloud", "caldav", "scheduling", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SYNCDATE",
+        "shortDescription": "All your calendars in one place",
+        "longDescription": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars. Needs a SYNCDATE account. The calendar hub (reading and changing events) needs a Plus or Pro plan.",
+        "developerName": "SYNCDATE",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://syncdate.app",
+        "privacyPolicyURL": "https://syncdate.app/privacy",
+        "termsOfServiceURL": "https://syncdate.app/terms"
+      }
+    }
+  }
+}

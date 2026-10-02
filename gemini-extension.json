@@ -1,0 +1,11 @@
+{
+  "name": "syncdate",
+  "version": "1.0.0",
+  "description": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "syncdate": {
+      "httpUrl": "https://syncdate.app/api/mcp"
+    }
+  }
+}
