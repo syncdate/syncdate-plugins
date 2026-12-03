@@ -11,9 +11,19 @@
   "homepage": "https://syncdate.app/mcp",
   "repository": "https://github.com/syncdate/syncdate-plugins",
   "license": "MIT",
-  "keywords": ["calendar", "calendar-sync", "google-calendar", "outlook", "icloud", "caldav", "scheduling", "mcp"],
+  "keywords": [
+    "calendar",
+    "calendar-sync",
+    "google-calendar",
+    "outlook",
+    "icloud",
+    "caldav",
+    "scheduling",
+    "mcp"
+  ],
   "supportUrl": "https://syncdate.app/support",
   "privacyPolicyUrl": "https://syncdate.app/privacy",
   "termsOfServiceUrl": "https://syncdate.app/terms",
-  "documentationUrl": "https://syncdate.app/mcp"
+  "documentationUrl": "https://syncdate.app/mcp",
+  "icon": ".claude-plugin/icon.png"
 }
