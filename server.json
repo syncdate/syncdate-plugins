@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.syncdate/mcp",
   "title": "SYNCDATE",
-  "description": "Read calendars, find free time, manage events and run calendar syncs across Google, Outlook and CalDAV.",
-  "version": "1.0.0",
+  "description": "Read calendars, find free time, manage events and run syncs across Google, Outlook and iCloud.",
+  "version": "1.1.0",
   "websiteUrl": "https://syncdate.app/mcp",
   "repository": {
     "url": "https://github.com/syncdate/syncdate-plugins",

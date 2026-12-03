@@ -2,7 +2,7 @@
 
 Skills and a ready-made connection to the [SYNCDATE](https://syncdate.app) MCP server, for assistants that support them.
 
-SYNCDATE puts your calendars in one place: Google Calendar, Outlook, iCloud, Fastmail, Nextcloud, other CalDAV accounts and iCal feeds. With this plugin your assistant can look across all of them, find free time, create and move events, and set up and check calendar syncs.
+SYNCDATE puts your calendars in one place: Google Calendar, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds. With this plugin your assistant can look across all of them, find free time, create and move events, and set up and check calendar syncs.
 
 This repository holds no server code. It has manifests, skills and docs. The server runs at `https://syncdate.app/api/mcp` (streamable HTTP). You sign in with OAuth in your browser. There is no API key.
 
@@ -19,29 +19,27 @@ This repository holds no server code. It has manifests, skills and docs. The ser
 
 An agent can also install it by following [llms-install.md](llms-install.md). Setup help for each assistant: https://syncdate.app/mcp.
 
-## Plans
-
-- Account controls work on every plan: list accounts and calendars, connect accounts, and all sync tools.
-- The calendar hub, which reads and changes events and finds free time, needs a Plus or Pro plan. See https://syncdate.app/pricing.
-
 ## Skills
 
 | Skill | Use it to |
 |---|---|
 | `syncdate` | Learn what SYNCDATE does, pick the right skill, and follow the safety rules |
-| `connect-calendars` | Add, re-connect, rename or remove a calendar account |
-| `find-time` | Find free time across all your calendars |
-| `daily-briefing` | See your day or week across every calendar |
-| `manage-events` | Create, move, change or cancel events |
+| `connect-calendars` | Add, reconnect, rename, hide or remove a calendar account |
+| `find-time` | See your day or week, find free time, and manage booking links |
+| `manage-events` | Create, move, change or delete events |
 | `set-up-sync` | Copy events between calendars and choose what is shown |
-| `sync-troubleshooting` | Find out why an event is missing, duplicated or late |
-| `get-help` | Contact SYNCDATE support |
+| `sync-troubleshooting` | Find out why an event is missing, duplicated or late, and put back a removed copy |
+| `get-help` | Contact SYNCDATE support and change account settings |
 
 The skills follow the [Agent Skills](https://agentskills.io) format, so any client that reads `SKILL.md` files can use them.
 
 ## What the assistant can and cannot do
 
-The skills tell the assistant to ask before it changes anything, to confirm every delete, and to edit the original event rather than a synced copy. The approval screen on SYNCDATE's side gives the assistant full access today, so these rules live in the instructions, not in a permission switch. You can revoke an assistant's access from your SYNCDATE account at any time.
+The skills tell the assistant to ask before it changes anything, and to confirm every delete by name. The assistant never asks for a password in chat. You sign in to Google, Outlook, iCloud, Fastmail, Nextcloud and protected iCal feeds on a web page, not in the conversation.
+
+A sync changes events on the calendars in it. In a two-way sync, a change on one calendar goes to the others.
+
+The assistant sees only the tools that its connection may use. You can see and revoke connected assistants in your SYNCDATE account at https://syncdate.app.
 
 ## Repository layout
 
@@ -53,7 +51,7 @@ plugin.json, mcp.json Portable manifest and MCP config (OpenAI)
 .mcp.json             Claude Code MCP config
 gemini-extension.json, GEMINI.md   Gemini CLI
 server.json           Official MCP Registry entry (app.syncdate/mcp)
-skills/               The eight skills
+skills/               The seven skills
 ```
 
 ## Privacy, terms, support

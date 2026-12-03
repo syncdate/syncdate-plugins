@@ -1,58 +1,82 @@
 ---
 name: connect-calendars
-description: Connect a calendar account to SYNCDATE (Google, Outlook, iCloud, Fastmail, Nextcloud, other CalDAV, or an iCal feed URL), re-connect an account whose access expired, rename an account, or disconnect one. Use when the user says a calendar is missing, wants to add or remove a calendar account, or sees a "needs re-authorization" or sign-in problem.
+description: Connect a calendar account to SYNCDATE (Google, Outlook, iCloud, Fastmail, Nextcloud or an iCal feed URL), reconnect an account that lost access, rename an account, show or hide calendars, or disconnect an account. Use when a calendar is missing, the user wants to add or remove an account, or an account needs re-authorization. Sign-in always happens in the browser, never in chat.
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Connect calendars
 
-Goal: get every calendar the user cares about visible to SYNCDATE, with as little typing in chat as possible.
+Goal: SYNCDATE can see every calendar the user cares about. The user never types a password in chat.
 
-Account tools work on every plan. Start with `list_accounts` to see what is already connected, so you do not add a duplicate.
+Start with `list_accounts`. It shows what is already connected, so you do not add a duplicate.
+
+## No passwords in chat
+
+Never ask for a password, app-specific password, code or token. Never accept one in chat. Every route below gives the user a web page. The user signs in on that page. If the user pastes a secret into the chat, tell them not to. Tell them to change that password.
 
 ## Which route to use
 
-| Calendar | Tool | Needs from the user |
+| Calendar | Tool | What the user does |
 |---|---|---|
-| Google | `connect_account` with `provider: "google"` | Sign-in in their browser |
-| Outlook / Microsoft 365 | `connect_account` with `provider: "outlook"` | Sign-in in their browser |
-| iCloud, Fastmail, Nextcloud | `connect_caldav_account` | Username and an app-specific password |
-| Any `.ics` link (read-only) | `connect_ical_feed` | The feed URL |
+| Google | `connect_account` with `provider: "google"` | Signs in on the link |
+| Outlook or Microsoft 365 | `connect_account` with `provider: "outlook"` | Signs in on the link |
+| iCloud, Fastmail, Nextcloud | `connect_caldav_account` | Signs in on the SYNCDATE page |
+| A `.ics` feed link | `connect_ical_feed` | Gives the feed link; signs in on the SYNCDATE page only if the feed needs a login |
 
 ## Google or Outlook
 
-1. Confirm which provider, then call `connect_account`. It returns an `authorize_url` and a `poll_token`.
-2. Give the user the `authorize_url` and ask them to open it in their browser and finish signing in. Do not open or follow it yourself.
-3. Call `connect_account_status` with the `poll_token`. While `status` is `pending`, wait a few seconds and poll again. Stop polling if the user says they gave up.
-4. When `status` is `completed`, the result includes the new `account_id`. Call `list_calendars` and tell the user which calendars appeared.
-5. If it ends in any other status, show the exact message. Common cause: a work or school administrator blocks third-party calendar apps. Point the user to https://syncdate.app/support/workspace-admin.
+1. Ask which provider. Call `connect_account`. It returns an `authorize_url` and a `poll_token`.
+2. Give the user the `authorize_url`. Ask them to open it in their browser and sign in. Do not open it yourself.
+3. Call `connect_account_status` with the `poll_token`. While `status` is `pending`, wait a few seconds and call it again. Stop if the user gives up.
+4. When `status` is `completed`, the answer has the new `account_id`. Call `list_calendars` and tell the user which calendars appeared.
+5. If it ends with a different status, show the exact message. A Microsoft administrator can block the connection. Then the message names Outlook via Power Automate (Beta). The user sets that up in the SYNCDATE app, not through you.
 
-## iCloud, Fastmail, Nextcloud (CalDAV)
+## iCloud, Fastmail, Nextcloud
 
-1. Ask for the server type (`icloud`, `fastmail` or `nextcloud`) and the username (the email address for iCloud and Fastmail, the login for Nextcloud).
-2. The password must be an app-specific password, not the main account password. For iCloud, send the user to https://syncdate.app/support/caldav-app-passwords to create one. Tell them the password they paste will be visible in this conversation, and that they can revoke the app-specific password afterwards.
-3. Nextcloud also needs `server_url`, for example `https://cloud.example.com`.
-4. Call `connect_caldav_account`. It returns the new `account_id` and how many calendars it found.
+1. Ask which service: `icloud`, `fastmail` or `nextcloud`.
+2. Call `connect_caldav_account` with `server_type`. You can add `name` to fill in a display name.
+3. The tool returns a `connect_url`. Give it to the user.
+4. The user enters the username and password on that SYNCDATE page. iCloud needs an app-specific password. Nextcloud also needs the server address.
+5. When the user says it is done, call `list_accounts` to confirm the new account.
 
 ## iCal feed
 
-Call `connect_ical_feed` with the `url` (`https://` or `webcal://`). Add `name` for a readable label. If the feed needs a login, pass `username` and `password` together. The tool checks that the feed can be reached before it adds it, and re-adding the same URL does nothing new. An iCal feed is read-only: it can be read and used as a sync source, never written to.
+1. Call `connect_ical_feed` with the `url` (`https://` or `webcal://`). Add `name` for a readable label.
+2. A public feed connects at once and returns the new `account_id`. Adding the same URL again does nothing new.
+3. If the feed needs a login, nothing is connected yet. The answer has `status: "needs_login"` and a `connect_url`. Give the user the `connect_url`. The user enters the feed link and its login on the SYNCDATE page.
+4. Call `list_accounts` afterwards to confirm.
 
-## Expired access
+An iCal feed is read-only. SYNCDATE can read it and copy from it. It cannot write to it.
 
-When `list_accounts` or an error says an account needs re-authorization, call `reauth_account` with its `account_id`.
+## Lost access
 
-- Google or Outlook: it returns an `authorize_url` and `poll_token`. Follow steps 2 to 4 above.
-- CalDAV: pass a new app-specific `password`. It updates the credentials directly. For iCloud it must be a newly generated app-specific password.
-- iCal feed: pass both `username` and `password`.
+When `list_accounts` or an error says an account needs attention, call `reauth_account` with its `account_id`.
 
-## Rename or remove
+- Google or Outlook: it returns an `authorize_url` and a `poll_token`. Do steps 2 to 4 of "Google or Outlook".
+- CalDAV or iCal: it returns a `connect_url`. Give it to the user. The user enters the new login on that page. For iCloud, the user makes a new app-specific password first.
+
+Afterwards, `list_accounts` shows the account status.
+
+## Rename, show or hide
 
 - `rename_account` sets a nickname of up to 50 characters. Pass `null` to clear it.
-- `disconnect_account` is permanent. Name the account, say that it is permanent, and wait for a yes. It is refused for the account the user signs in to SYNCDATE with, and for any account whose calendars are used by an active sync. In the second case, show which syncs use it and offer `set-up-sync` to remove them first. Do not delete syncs yourself without the user agreeing.
+- `set_calendar_visibility` shows or hides calendars in the SYNCDATE calendar view. Send `entries` with `accountId`, `providerCalendarId` and `hidden`.
+
+## Disconnect
+
+`disconnect_account` is permanent.
+
+1. Name the account and say that the change is permanent.
+2. Wait for an explicit yes.
+3. Call it with `account_id`.
+
+The tool refuses two cases:
+
+- The account the user signs in to SYNCDATE with.
+- An account whose calendars are in an active sync. Call `list_syncs` and show which syncs use it. The user must delete those syncs first (see `set-up-sync`). Do not delete a sync without the user's yes.
 
 ## Example requests
 

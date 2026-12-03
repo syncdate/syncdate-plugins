@@ -1,8 +1,6 @@
 # Assets
 
-Icon files still to be added before the repository goes public:
+- `icon-1024.png`: 1024 x 1024 PNG app icon, light background.
+- `icon-dark-1024.png`: 1024 x 1024 PNG app icon for dark themes.
 
-- `icon-400.png`: 400 x 400 PNG, used by directory listings.
-- `icon.svg`: vector icon.
-
-The manifests do not reference these files yet. When they are added, point the Codex `composerIcon` and `logo` fields in `plugin.json` and the Cursor `logo` field in `.cursor-plugin/plugin.json` at them.
+`plugin.json` (Codex and ChatGPT) and `.cursor-plugin/plugin.json` point at these files.

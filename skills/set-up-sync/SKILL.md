@@ -1,59 +1,74 @@
 ---
 name: set-up-sync
-description: Create, change, pause, resume or delete a SYNCDATE sync, which copies events between two or more calendars. Use when the user wants their work and personal calendars to show each other's busy time, wants events copied from one calendar to another, or wants to change how an existing sync behaves (titles, privacy, direction, which calendars, which events). Works on every plan, some settings need Plus or Pro.
+description: Create, change, pause, resume or delete a SYNCDATE sync, which copies events between two or more calendars. Use when the user wants work and personal calendars to show each other's time, wants events copied from one calendar to another, wants a Linked sync, or wants to change how a sync works (titles, privacy, direction, calendars, which events copy).
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Set up a sync
 
-Goal: copy the right events between the right calendars, showing only what the user is comfortable showing.
+Goal: copy the correct events between the correct calendars, and show only what the user agrees to show.
 
-A sync copies events from one calendar onto others. Each calendar then shows when the person is busy. It is separate from the calendar tools: nothing here needs reading or writing events yourself.
+A sync copies events from one calendar onto others. You do not read or write events yourself for this task.
 
-## Plan the sync with the user first
+If a tool refuses, tell the user plainly what it said. Point them to their SYNCDATE account settings at https://syncdate.app. Offer to continue without the refused setting.
 
-Ask for the choices that matter, in plain words, before you call anything:
+## Agree on the sync with the user first
 
-1. Which calendars? Use `list_available_calendars` (it also shows which calendars are already in a sync and the plan's limits) and let the user pick at least two. Both accounts must already be connected; if not, use `connect-calendars` first.
+Ask these questions in plain words before you call a tool that changes data.
+
+1. Which calendars? Call `list_available_calendars`. It shows every calendar, which calendars are already in a sync, and the account's limits. The user picks at least two. If an account is not connected, use `connect-calendars` first.
 2. Which direction?
-   - `two_way`: each calendar gets the others' events, so all stay mirrored.
-   - `one_way`: events flow from the source calendar(s) to the others only. With `create_sync` the first calendar in the list is the source.
-3. What shows on the copy?
-   - `titleMode`: `busy` (the copy says "Busy", nothing else), `original` (real title), `custom` (one fixed title), or `custom_prefix`. Set this explicitly every time; do not rely on a default, and recommend `busy` when a calendar is shared with other people.
-   - `copyDescription`, `copyLocation`: whether details are copied. Default is no.
-   - `copyAttendees`: `off` (default), `text` (names as plain text in the description), or `full` (real attendees; Google may then put the copy on those people's calendars). Warn the user before choosing `full`.
-   - `privacy`: `default`, `private` or `public`.
-4. How far back to copy on the first run? `initialSyncRange`: `now_only` (default), `past_week`, `past_month`.
-5. Anything to leave out? `settings.exclusionRules` (up to 20): all-day events, titles containing a word, free or busy events, weekdays, a time-of-day window, and for Google special event types.
+   - `two_way`: each calendar gets the events of the others. A change on one calendar goes to the others.
+   - `one_way`: events go from the source calendar to the others only. In `create_sync`, the first calendar in the list is the source.
+3. Should edits on copies change the original? Only for two-way. Add `behaviorMode: "edits_update_original"` for a Linked sync. In a Linked sync, an edit on a copy changes the original. This applies only to events the user organizes, and only to the title, time, description and location. Guests get the normal update from their provider. The mode cannot change later. Without it, a two-way sync undoes edits on copies.
+4. What shows on the copy?
+   - `titleMode`: `busy` (the copy says "Busy"), `original` (the real title), `custom` (one fixed title, set in `customTitle`) or `custom_prefix`. Set it every time. Recommend `busy` when other people can see a calendar.
+   - `copyDescription`: copy the description or not.
+   - `copyAttendees`: `off`, `text` (names as text in the description) or `full` (real attendees). Warn the user before `full`. Google can then put the copy on those people's calendars.
+   - `privacy`: `default`, `private`, `public` or `copy`.
+5. How far back on the first run? `initialSyncRange`: `now_only` (the default), `past_week` or `past_month`.
+6. Which events to leave out? `settings` holds `exclusionRules` and `filterRules`.
 
-Summarise the plan in a few lines and wait for a yes.
+Before you create a sync, you can call `scan_mirrored_events` with the chosen calendars. It shows events that already appear on more than one of them. Tell the user if it finds any.
+
+Summarize the choices in a few lines. Wait for an explicit yes.
 
 ## Create
 
-Call `create_sync` with `calendars` (`{ accountId, providerCalendarId }` pairs, at least two), `direction`, `titleMode` and the other choices. `name` is optional. It returns the sync's id and name. Then call `get_sync_health` to confirm it is healthy, and tell the user the first copies can take a little while.
+Call `create_sync` with `calendars` (`{ accountId, providerCalendarId }` pairs, two or more), `direction`, `titleMode` and the other choices. `name` is optional. Defaults: `two_way`, `busy`, privacy `default`, `now_only`.
 
-Plan limits. A gated setting above the user's plan returns `FORBIDDEN`: hiding SYNCDATE branding needs Plus; priority sync, per-calendar overrides (`directionalSettings`) and colouring by source calendar need Pro; a sync horizon beyond 30 days needs a higher plan. Say which plan the setting needs and link https://syncdate.app/pricing. Offer to continue without that setting.
+It returns the sync's id and name. Then call `get_sync_health`. Tell the user that the first copies can take some time.
+
+Some settings can be refused for the account. Examples: priority sync, hiding the SYNCDATE line, a sync horizon longer than 30 days, per-calendar overrides, and colour by source calendar. A Linked sync can also be refused, by the account or by a policy of the user's organization.
 
 ## Change an existing sync
 
-Call `get_sync` first to see the current state, then `update_sync` with only what changes. It can rename, pause or resume (`enabled`), change `direction`, change `settings`, and change membership.
+1. Call `get_sync` to see the current state.
+2. Say what will change. Wait for a yes that names the sync.
+3. Call `update_sync` with only the changed fields.
 
-- `calendars` is the full end state, not a list of additions. A calendar left out of it is removed. To add one, send all current members plus the new one.
-- Removing a calendar, or a change of direction or settings that would delete copies, is refused the first time with a `wouldDelete` count. Show the user that count in plain words ("this would delete 42 copied events"), ask, and only on a clear yes call again with `confirmDestructive: true`.
-- A one-way sync can have several sources. Use `oneWaySourceCalendarIds` for the full source set; do not send it together with `oneWaySourceCalendarId`.
+`update_sync` can rename, pause or resume (`enabled`), change `direction`, change `settings` and change the calendars.
+
+Rules:
+
+- `calendars` is the full end state. A calendar that you leave out is removed. To add a calendar, send all current calendars and the new one.
+- Removing a calendar can delete copied events. The first call then fails with a `wouldDelete` count. Tell the user the count in plain words, for example "this deletes 42 copied events". Only after a clear yes, call again with `confirmDestructive: true`.
+- Before you change `settings.filterRules`, call `preview_sync_edit` with the proposed rules. It checks up to 100 upcoming events in the next seven days. Tell the user how many would copy, be skipped or could not be checked. Say that these are sample results. If the answer has an `impactToken`, pass it unchanged to `update_sync`. `confirmDestructive` does not replace that token.
+- A one-way sync can have more than one source. Use `oneWaySourceCalendarIds` for the full source set. Do not send it together with `oneWaySourceCalendarId`.
 
 ## Pause, resume, delete
 
-- `pause_sync` stops new copying and leaves existing copies in place. `resume_sync` restarts it. Both are safe to repeat.
-- `delete_sync` is permanent. Ask the user a separate question: keep the copied events (`deleteEvents: false`, the default) or delete them too (`deleteEvents: true`, can take minutes on big calendars). Confirm the choice by name, then call it. It returns `scheduled`; poll `get_sync` until the sync is gone.
+- `pause_sync` stops new copying. Existing copies stay. `resume_sync` starts the sync again. You can call each one again safely.
+- `delete_sync` removes the sync. Ask a separate question first: keep the copied events (`deleteEvents: false`) or delete them too (`deleteEvents: true`). Deleting copies can take minutes on large calendars. Confirm the choice and the sync by name. The tool returns `status: "scheduled"`. Call `get_sync` until the sync is gone.
+- `finish_sync_delete` ends a held deletion and keeps the remaining copies. Use it only when the user wants that. Confirm by name first.
 
-## Reminders for the user
+## Tell the user
 
-- Edit the original event, never a copy. Changes to a copy do not flow back.
-- A sync may take a while to catch up. See `sync-troubleshooting` if it looks stuck.
+- In a two-way sync, SYNCDATE changes events on every calendar in the sync. Do not say that it leaves events unchanged.
+- A sync can take some time to catch up. Use `sync-troubleshooting` if it looks stuck.
 
 ## Example requests
 

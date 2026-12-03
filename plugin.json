@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "syncdate",
-  "version": "1.0.0",
-  "description": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars.",
+  "version": "1.1.0",
+  "description": "Look at all your calendars in one place, find free time, manage events and booking links, and set up and check calendar syncs across Google, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds.",
   "author": {
     "name": "SYNCDATE",
     "email": "support@syncdate.app",
@@ -11,19 +11,35 @@
   "homepage": "https://syncdate.app/mcp",
   "repository": "https://github.com/syncdate/syncdate-plugins",
   "license": "MIT",
-  "keywords": ["calendar", "calendar-sync", "google-calendar", "outlook", "icloud", "caldav", "scheduling", "mcp"],
+  "keywords": [
+    "calendar",
+    "calendar-sync",
+    "google-calendar",
+    "outlook",
+    "icloud",
+    "caldav",
+    "scheduling",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SYNCDATE",
         "shortDescription": "All your calendars in one place",
-        "longDescription": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars. Needs a SYNCDATE account. The calendar hub (reading and changing events) needs a Plus or Pro plan.",
+        "longDescription": "Look at all your calendars in one place, find free time, manage events and booking links, and set up and check calendar syncs across Google, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds. Needs a SYNCDATE account. Sign-in happens in the browser, never in chat.",
         "developerName": "SYNCDATE",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://syncdate.app",
         "privacyPolicyURL": "https://syncdate.app/privacy",
-        "termsOfServiceURL": "https://syncdate.app/terms"
+        "termsOfServiceURL": "https://syncdate.app/terms",
+        "composerIcon": "./assets/icon-1024.png",
+        "composerIconDark": "./assets/icon-dark-1024.png",
+        "logo": "./assets/icon-1024.png",
+        "logoDark": "./assets/icon-dark-1024.png"
       }
     }
   }

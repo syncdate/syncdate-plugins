@@ -10,7 +10,7 @@
     {
       "name": "syncdate",
       "source": "./",
-      "description": "Look at all your calendars in one place, find free time, manage events, and set up and check calendar syncs across Google, Outlook, iCloud and other CalDAV calendars.",
+      "description": "Look at all your calendars in one place, find free time, manage events and booking links, and set up and check calendar syncs across Google, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds.",
       "category": "productivity",
       "homepage": "https://syncdate.app/mcp"
     }
