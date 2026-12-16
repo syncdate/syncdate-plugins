@@ -4,7 +4,7 @@ description: Connect a calendar account to SYNCDATE (Google, Outlook, iCloud, Fa
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Connect calendars

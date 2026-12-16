@@ -4,7 +4,7 @@ description: Find out why a SYNCDATE sync does not work as expected, and fix wha
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Sync troubleshooting

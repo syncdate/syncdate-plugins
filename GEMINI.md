@@ -1,6 +1,6 @@
 # SYNCDATE
 
-SYNCDATE puts a person's calendars in one place: Google, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds. This extension connects to the SYNCDATE MCP server at https://syncdate.app/api/mcp. The first tool call opens a browser sign-in.
+SYNCDATE puts a person's calendars in one place: Google, Outlook, iCloud, Fastmail, Nextcloud and iCal feeds. This extension connects to the SYNCDATE MCP server at https://syncdate.app/api/mcp. The account tools open browser sign-in. For a one-time comparison or plan use the free syncdate-planner server and skills/plan-calendar-sync/SKILL.md without account calls.
 
 Skills live in `skills/`. Start with `skills/syncdate/SKILL.md`. It says which skill to use for each task:
 

@@ -4,10 +4,12 @@ description: Create, change, pause, resume or delete a SYNCDATE sync, which copi
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Set up a sync
+
+For a one-time copy or planning with the user’s existing connectors, use `plan-calendar-sync` first. Continue here only for managed sync.
 
 Goal: copy the correct events between the correct calendars, and show only what the user agrees to show.
 

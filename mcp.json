@@ -4,6 +4,10 @@
     "syncdate": {
       "type": "streamable-http",
       "url": "https://syncdate.app/api/mcp"
+    },
+    "syncdate-planner": {
+      "type": "streamable-http",
+      "url": "https://syncdate.app/api/agents/mcp"
     }
   }
 }

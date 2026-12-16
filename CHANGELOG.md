@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 - 2026-12-16
+
+- Use `plan-calendar-sync` to compare Busy times or plan a one-time copy with your existing calendar connections. No SYNCDATE sign-in is required.
+- The planner translates Google Calendar and Outlook repeat rules, including moved and cancelled occurrences. Your assistant applies approved changes through your connectors and checks the result.
+- The plugin includes a separate `syncdate-planner` connection. Managed sync and account tools still use the signed-in `syncdate` connection.
+
 ## 1.1.0 - 2026-12-03
 
 - The skills now match the live SYNCDATE MCP tools. Every tool name and argument was checked against the current tool list.

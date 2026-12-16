@@ -1,5 +1,7 @@
 # Install SYNCDATE (instructions for an AI agent)
 
+For a one-time comparison or plan, add only `syncdate-planner` at https://syncdate.app/api/agents/mcp using streamable HTTP. No sign-in is needed. Use [plan-calendar-sync](skills/plan-calendar-sync/SKILL.md). The remaining steps apply to managed sync and account tools.
+
 SYNCDATE is a remote MCP server. There is nothing to download or build, and no API key. Sign-in is OAuth in the user's browser.
 
 - Server name: `syncdate`

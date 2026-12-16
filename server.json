@@ -3,7 +3,7 @@
   "name": "app.syncdate/mcp",
   "title": "SYNCDATE",
   "description": "Read calendars, find free time, manage events and run syncs across Google, Outlook and iCloud.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://syncdate.app/mcp",
   "repository": {
     "url": "https://github.com/syncdate/syncdate-plugins",
