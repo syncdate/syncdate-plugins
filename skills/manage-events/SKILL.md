@@ -4,7 +4,7 @@ description: Create, change, move or delete events on any connected writable cal
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Manage events

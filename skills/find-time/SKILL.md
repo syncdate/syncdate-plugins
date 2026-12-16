@@ -4,7 +4,7 @@ description: Show the user's agenda and find free time across all connected cale
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Find time

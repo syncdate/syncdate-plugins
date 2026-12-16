@@ -4,7 +4,7 @@ description: Overview of SYNCDATE and its MCP tools, with the safety rules for e
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # SYNCDATE

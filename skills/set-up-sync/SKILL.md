@@ -4,7 +4,7 @@ description: Create, change, pause, resume or delete a SYNCDATE sync, which copi
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Set up a sync

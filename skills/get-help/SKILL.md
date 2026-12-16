@@ -4,7 +4,7 @@ description: Contact SYNCDATE support and follow up on support requests, or chan
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Get help

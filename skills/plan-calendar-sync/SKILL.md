@@ -4,7 +4,7 @@ description: Compare Busy times, translate Google or Outlook recurrence, or plan
 license: MIT
 metadata:
   publisher: SYNCDATE (syncdate.app)
-  version: "1.0.0"
+  version: "1.2.0"
 ---
 
 # Plan calendar changes
