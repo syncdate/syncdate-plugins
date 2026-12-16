@@ -6,6 +6,9 @@
   "mcpServers": {
     "syncdate": {
       "httpUrl": "https://syncdate.app/api/mcp"
+    },
+    "syncdate-planner": {
+      "httpUrl": "https://syncdate.app/api/agents/mcp"
     }
   }
 }

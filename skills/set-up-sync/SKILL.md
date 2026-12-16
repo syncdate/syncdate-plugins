@@ -9,6 +9,8 @@ metadata:
 
 # Set up a sync
 
+For a one-time copy or planning with the user’s existing connectors, use `plan-calendar-sync` first. Continue here only for managed sync.
+
 Goal: copy the correct events between the correct calendars, and show only what the user agrees to show.
 
 A sync copies events from one calendar onto others. You do not read or write events yourself for this task.

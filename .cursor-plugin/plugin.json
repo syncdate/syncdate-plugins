@@ -10,6 +10,9 @@
   "mcpServers": {
     "syncdate": {
       "url": "https://syncdate.app/api/mcp"
+    },
+    "syncdate-planner": {
+      "url": "https://syncdate.app/api/agents/mcp"
     }
   },
   "logo": "assets/icon-1024.png"

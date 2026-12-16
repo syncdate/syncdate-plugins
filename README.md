@@ -6,6 +6,10 @@ SYNCDATE puts your calendars in one place: Google Calendar, Outlook, iCloud, Fas
 
 This repository holds no server code. It has manifests, skills and docs. The server runs at `https://syncdate.app/api/mcp` (streamable HTTP). You sign in with OAuth in your browser. There is no API key.
 
+## Plan with existing connections
+
+Use [plan-calendar-sync](skills/plan-calendar-sync/SKILL.md) with the free [remote planner](https://syncdate.app/api/agents/mcp) or [HTTP API](https://syncdate.app/api/agents/v1). No SYNCDATE sign-in is required for planning. Your assistant sends authorized timing fields, reviews the returned operations and uses your connectors for approved changes. [Read the guide](https://syncdate.app/agents.md).
+
 ## Install
 
 | Client | Command or step |
@@ -24,6 +28,7 @@ An agent can also install it by following [llms-install.md](llms-install.md). Se
 | Skill | Use it to |
 |---|---|
 | `syncdate` | Learn what SYNCDATE does, pick the right skill, and follow the safety rules |
+| `plan-calendar-sync` | Compare Busy times or plan native recurring copies using existing calendar connections |
 | `connect-calendars` | Add, reconnect, rename, hide or remove a calendar account |
 | `find-time` | See your day or week, find free time, and manage booking links |
 | `manage-events` | Create, move, change or delete events |

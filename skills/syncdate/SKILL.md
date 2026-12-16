@@ -15,6 +15,7 @@ SYNCDATE connects a person's calendar accounts in one place. It supports Google 
 
 | The user wants to | Use |
 |---|---|
+| Compare Busy times, translate a series or plan a one-time copy with existing connections | `plan-calendar-sync` |
 | Add, reconnect, rename, hide or remove a calendar account | `connect-calendars` |
 | See the day or week, find free time, or share or use a booking link | `find-time` |
 | Add, move, change or delete an event | `manage-events` |
@@ -25,6 +26,8 @@ SYNCDATE connects a person's calendar accounts in one place. It supports Google 
 If a request needs two skills, do them in order. Tell the user which step you are on.
 
 ## First calls
+
+For a one-time comparison or plan, use `plan-calendar-sync` on the anonymous planner and skip the account calls below. For managed calendar tasks, use the signed-in server.
 
 1. Call `list_accounts` to see the connected accounts.
 2. For event work, call `list_calendars`. For sync work, call `list_available_calendars`.
